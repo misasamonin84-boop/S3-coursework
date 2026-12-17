@@ -1,0 +1,15 @@
+services:
+  analytics:
+    build: .
+    container_name: avito-bigdata-analytics
+    working_dir: /app
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./scripts:/app/scripts
+    command: >
+      sh -c "python scripts/calc_metrics.py &&
+             python scripts/export_charts.py &&
+             python scripts/build_dashboard.py"
+    # For an interactive dashboard server you could add ports and a Dash app;
+    # this project produces a static HTML dashboard in ./output/dashboard.html.
